@@ -1,0 +1,450 @@
+@font-face {
+  font-family: Manrope;
+  src: url(/manrope.ttf);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    500 16px/1.6 Manrope,
+    Arial,
+    sans-serif;
+  --paper: #f5f8ff;
+  --ink: #102345;
+  --accent: #2154d9;
+  --wash: #dde9ff;
+}
+.liqdesk {
+  --paper: #141315;
+  --ink: #fff7ec;
+  --accent: #ff9059;
+  --wash: #252124;
+}
+.stillpoint {
+  --paper: #faf9ef;
+  --ink: #153f36;
+  --accent: #347355;
+  --wash: #e2ecda;
+}
+.dodget {
+  --paper: #fff9f1;
+  --ink: #2b211e;
+  --accent: #b54112;
+}
+header,
+main,
+footer {
+  width: min(91%, 1260px);
+  margin: auto;
+}
+header,
+footer,
+nav,
+.row,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+header,
+footer,
+.row {
+  justify-content: space-between;
+}
+header {
+  padding: 25px 0;
+}
+footer {
+  padding: 32px 0;
+  border-top: 1px solid #8885;
+  font-size: 14px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 750;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 21px;
+  letter-spacing: -0.7px;
+}
+.brand img {
+  width: 38px;
+  border-radius: 12px;
+}
+nav {
+  font-size: 14px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  padding: 3vw 0 6vw;
+}
+.copy {
+  padding-right: 5%;
+}
+small,
+.kicker {
+  font: 700 12px/1.5 Manrope;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1,
+h2,
+h3 {
+  line-height: 1.06;
+  letter-spacing: -0.06em;
+  margin: 20px 0;
+}
+h1 {
+  font-size: clamp(46px, 6.2vw, 86px);
+}
+em {
+  font-style: normal;
+  color: var(--accent);
+}
+.stillpoint em {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+.copy p {
+  max-width: 440px;
+  font-size: clamp(16px, 1.4vw, 20px);
+  margin: 25px 0 34px;
+}
+p {
+  opacity: 0.83;
+}
+.actions {
+  gap: 18px;
+  font-size: 14px;
+}
+.cta,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 0;
+  border-radius: 100px;
+  font: 750 15px Manrope;
+  cursor: pointer;
+  padding: 16px 24px;
+  background: var(--accent);
+  color: white;
+  transition: transform 0.2s;
+}
+.liqdesk .cta {
+  color: #20130b;
+}
+button:hover,
+.cta:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px double currentColor;
+  outline-offset: 4px;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 560px;
+  border-radius: 44px;
+  background: linear-gradient(145deg, #c0edff, #8cb2ff 52%, #d8ccff);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 26px;
+  padding: 32px 0;
+}
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.device {
+  font-size: 14px;
+  text-align: center;
+  width: min(87%, 278px);
+  padding: 42px 17px 28px;
+  background: #f3f8ffcf;
+  backdrop-filter: blur(18px);
+  border: 7px solid #141820;
+  box-shadow:
+    0 0 0 2px #b7bdc8,
+    0 28px 45px -10px #09234970,
+    inset 0 0 0 2px #fffa;
+  border-radius: 40px;
+  position: relative;
+}
+.device:before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 49%;
+  background: #10121b;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+}
+.dial {
+  width: 198px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 24px auto;
+  display: grid;
+  align-content: center;
+  border-radius: 50%;
+  position: relative;
+  font-size: 42px;
+  line-height: 1.25;
+  letter-spacing: -2px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  background: #ffffff70;
+}
+.dial:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--amount, 100%), #5577bb22 0);
+  mask: radial-gradient(closest-side, transparent 91%, black 92%);
+}
+.dial small {
+  font-size: 10px;
+}
+.device button,
+.controls button {
+  font-size: 13px;
+  min-height: 42px;
+  padding: 10px 14px;
+}
+.device button {
+  background: #ffffff96;
+  color: inherit;
+}
+.device button[aria-pressed="true"],
+.device .primary {
+  background: var(--accent);
+  color: white;
+}
+.controls {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.primary {
+  width: 100%;
+  margin-top: 16px;
+}
+.hint {
+  font-size: 13px;
+  font-weight: 750;
+  color: #112944;
+  background: #ffffffdb;
+  padding: 7px 16px;
+  border-radius: 40px;
+  text-align: center;
+  max-width: 92%;
+}
+.liqdesk .stage {
+  background: radial-gradient(
+    ellipse at 60% 52%,
+    #ffa256,
+    #cc5122 43%,
+    #461f1d 78%,
+    #291f20
+  );
+}
+.liqdesk .device {
+  width: 87%;
+  background: #070709;
+  color: #fff8ef;
+  border-color: #080708;
+  padding: 9% 0 6%;
+  container-type: inline-size;
+}
+.liqdesk .device:before {
+  left: 1%;
+  top: 48%;
+}
+.device.light {
+  background: #fffaf0;
+  color: #171315;
+}
+.digits {
+  font-size: 21cqw;
+  line-height: 1.4;
+  letter-spacing: -0.065em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.digits.big {
+  font-size: 32cqw;
+}
+.liqdesk .controls button {
+  background: #221a19;
+  color: white;
+  border: 1px solid #ffffff52;
+}
+.liqdesk .controls button[aria-pressed="true"] {
+  color: #221a19;
+  background: #ffebd5;
+}
+.liqdesk .hint {
+  background: none;
+  color: white;
+}
+.track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 24px;
+}
+.track i {
+  width: 3px;
+  background: var(--accent);
+  border-radius: 5px;
+}
+.stillpoint .stage {
+  background: linear-gradient(#ccdaca, #ffe5b1 49%, #537863);
+}
+.stillpoint .device {
+  background: #faffeeee;
+}
+.stillpoint .device b {
+  font-size: 27px;
+  display: block;
+  letter-spacing: -1px;
+  margin: 12px 0;
+}
+.row {
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid #80808033;
+}
+.row button {
+  min-width: 75px;
+}
+.stillpoint .row button[aria-pressed="false"] {
+  background: #dde6d6;
+}
+.stillpoint .hint {
+  color: #173c31;
+}
+h2 {
+  font-size: clamp(34px, 4vw, 56px);
+}
+.details {
+  margin: 60px 0 85px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+}
+.grid article {
+  border-top: 1px solid #8886;
+  padding-top: 22px;
+  margin-top: 22px;
+}
+.grid h3 {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+}
+.guide {
+  background: var(--wash);
+  padding: 32px;
+  border-radius: 26px;
+  margin: 0 0 70px;
+}
+.guide a,
+.legal a {
+  text-decoration: underline;
+}
+.legal {
+  max-width: 710px;
+  margin: 50px auto 100px;
+}
+.legal h1 {
+  font-size: clamp(42px, 6vw, 70px);
+}
+.legal h2 {
+  font-size: 25px;
+  letter-spacing: -1px;
+  margin-top: 36px;
+}
+@media (max-width: 850px) {
+  .hero,
+  .grid {
+    display: block;
+  }
+  .copy {
+    padding: 26px 0 40px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 11vw, 74px);
+  }
+  .stage {
+    border-radius: 28px;
+    min-height: 0;
+    padding: 42px 0;
+  }
+  .liqdesk .stage {
+    padding: 70px 0;
+  }
+  .liqdesk .device {
+    border-radius: 27px;
+  }
+  header,
+  nav,
+  .actions {
+    gap: 12px;
+  }
+  nav a:first-child {
+    display: none;
+  }
+  nav {
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .guide {
+    padding: 22px;
+  }
+  .cta {
+    padding: 14px 17px;
+  }
+  .grid article {
+    margin-top: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

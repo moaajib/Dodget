@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dodget.ochord.workers.dev/sitemap.xml
